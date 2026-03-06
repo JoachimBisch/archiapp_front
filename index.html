@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messagerie - ArchiApp</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Forum de discussion</h1>
+        <button id="btn-toggle-theme" type="button">Passer en mode sombre</button>
+    </header>
+
+    <main>
+        <section>
+            <h2>Messages récents</h2>
+            <ul id="messages">
+                <li>Bienvenue sur le forum ! N'hésitez pas à participer.</li>
+                <li>Quelqu'un a des nouvelles du projet ArchiApp ?</li>
+                <li>Je viens de terminer le TP sur les services web, c'était super.</li>
+                <li>Est-ce que le cours de demain est maintenu ?</li>
+                <li>Rappel : la date limite pour le rendu est vendredi prochain.</li>
+            </ul>
+            <button id="btn-update" type="button">Mise à jour</button>
+        </section>
+
+        <section>
+            <h2>Nouveau message</h2>
+            <form id="form-message">
+                <label for="pseudo">Votre pseudo :</label>
+                <input id="pseudo" type="text" placeholder="Votre pseudo" required />
+                <label for="nouveau-message">Votre message :</label>
+                <textarea id="nouveau-message" rows="4" cols="50" placeholder="Écrivez votre message ici…" required></textarea>
+                <button id="btn-send" type="submit">Envoyer</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
