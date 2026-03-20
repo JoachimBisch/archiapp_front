@@ -9,33 +9,32 @@
 <body>
     <header>
         <h1>Forum de discussion</h1>
-        <button id="btn-toggle-theme" type="button">Passer en mode sombre</button>
+        <button id="btn-toggle-theme" type="button" aria-label="Basculer entre le mode clair et le mode sombre">Passer en mode sombre</button>
     </header>
 
     <main>
         <section>
             <h2>Messages récents</h2>
-            <ul id="messages">
-                <li>Bienvenue sur le forum ! N'hésitez pas à participer.</li>
-                <li>Quelqu'un a des nouvelles du projet ArchiApp ?</li>
-                <li>Je viens de terminer le TP sur les services web, c'était super.</li>
-                <li>Est-ce que le cours de demain est maintenu ?</li>
-                <li>Rappel : la date limite pour le rendu est vendredi prochain.</li>
-            </ul>
-            <button id="btn-update" type="button">Mise à jour</button>
+            <ul id="messages" aria-live="polite" aria-atomic="true"></ul>
+            <button id="btn-update" type="button" aria-label="Actualiser la liste des messages">Mise à jour</button>
         </section>
 
         <section>
             <h2>Nouveau message</h2>
             <form id="form-message">
                 <label for="pseudo">Votre pseudo :</label>
-                <input id="pseudo" type="text" placeholder="Votre pseudo" required />
+                <input id="pseudo" type="text" placeholder="Votre pseudo" required>
                 <label for="nouveau-message">Votre message :</label>
-                <textarea id="nouveau-message" rows="4" cols="50" placeholder="Écrivez votre message ici…" required></textarea>
-                <button id="btn-send" type="submit">Envoyer</button>
+                <textarea id="nouveau-message" rows="4" cols="50" placeholder="Écrivez votre message ici…" aria-describedby="form-feedback" required></textarea>
+                <button id="btn-send" type="submit" aria-label="Envoyer le message">Envoyer</button>
+                <p id="form-feedback" role="status" aria-live="polite"></p>
             </form>
         </section>
     </main>
+
+    <footer>
+        <p>ArchiApp · Dépôt de messages</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
