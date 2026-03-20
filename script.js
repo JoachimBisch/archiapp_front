@@ -86,6 +86,7 @@ function update(tab) {
 function ajouterMessageDepuisFormulaire() {
     const pseudoInput = document.getElementById("pseudo");
     const messageInput = document.getElementById("nouveau-message");
+    const feedback = document.getElementById("form-feedback");
 
     if (!messageInput) {
         return;
@@ -95,8 +96,11 @@ function ajouterMessageDepuisFormulaire() {
     const msg = messageInput.value.trim();
 
     if (!msg) {
-        console.log("Veuillez écrire un message avant d'envoyer.");
-        return;
+        if (feedback) {
+            feedback.textContent = "Veuillez écrire un message avant d'envoyer.";
+        }
+        messageInput.focus();
+        return false;
     }
 
     msgs.push({
@@ -106,7 +110,13 @@ function ajouterMessageDepuisFormulaire() {
     });
 
     messageInput.value = "";
+    if (feedback) {
+        feedback.textContent = "Message envoyé avec succès.";
+    }
     update(msgs);
+    messageInput.focus();
+
+    return true;
 }
 
 function appliquerTheme(theme) {
@@ -133,12 +143,15 @@ function toggleTheme() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    const sendButton = document.getElementById("btn-send");
+    const formMessage = document.getElementById("form-message");
     const updateButton = document.getElementById("btn-update");
     const themeButton = document.getElementById("btn-toggle-theme");
 
-    if (sendButton) {
-        sendButton.addEventListener("click", ajouterMessageDepuisFormulaire);
+    if (formMessage) {
+        formMessage.addEventListener("submit", function (event) {
+            event.preventDefault();
+            ajouterMessageDepuisFormulaire();
+        });
     }
 
     if (updateButton) {

@@ -91,7 +91,9 @@ label {
     color: #667eea;
 }
 
-textarea {
+textarea,
+#pseudo {
+    display: block;
     width: 100%;
     padding: 1rem;
     margin-bottom: 1.2rem;
@@ -103,10 +105,18 @@ textarea {
     transition: border-color 0.3s ease;
 }
 
-textarea:focus {
+textarea:focus,
+#pseudo:focus {
     outline: none;
     border-color: #667eea;
     box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+#form-feedback {
+    margin-top: 0.5rem;
+    min-height: 1.5rem;
+    color: #4b5563;
+    font-size: 0.95rem;
 }
 
 button {
@@ -132,54 +142,12 @@ button:active {
     box-shadow: 0 2px 10px rgba(102, 126, 234, 0.4);
 }
 
-label {
-    display: block;
-    margin-bottom: 0.4rem;
-    font-weight: bold;
-}
-
-textarea {
-    display: block;
-    width: 100%;
-    padding: 0.5rem;
-    font-family: inherit;
-    font-size: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    resize: vertical;
-    margin-bottom: 0.75rem;
-}
-
-button {
-    background-color: #2c3e50;
-    color: #fff;
-    border: none;
-    padding: 0.6rem 1.5rem;
-    font-size: 1rem;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: #1a252f;
-}
-
 footer {
     text-align: center;
     padding: 1rem 0;
     color: #888;
     font-size: 0.85rem;
     border-top: 1px solid #e0e0e0;
-}
-
-#pseudo {
-    display: block;
-    width: 100%;
-    padding: 0.7rem;
-    margin-bottom: 0.9rem;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 1rem;
 }
 
 #btn-toggle-theme {
@@ -227,6 +195,25 @@ body.dark-mode #pseudo {
     border-color: #4b5563;
 }
 
+body.dark-mode textarea:focus,
+body.dark-mode #pseudo:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
 body.dark-mode button {
     background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+}
+
+body.dark-mode button:hover {
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.6);
+}
+
+body.dark-mode #form-feedback {
+    color: #d1d5db;
+}
+
+body.dark-mode footer {
+    color: #9ca3af;
+    border-top-color: #374151;
 }
