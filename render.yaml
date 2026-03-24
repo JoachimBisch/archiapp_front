@@ -1,0 +1,9 @@
+services:
+  - type: static
+    name: archiapp-frontend
+    buildCommand: echo "Static site - no build needed"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache

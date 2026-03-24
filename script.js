@@ -1,3 +1,8 @@
+// API Configuration
+const API_CONFIG = {
+  baseUrl: localStorage.getItem('apiUrl') || 'http://localhost:8080'
+};
+
 function fact(n) {
     if (!Number.isInteger(n) || n < 0) {
         return null;
@@ -27,11 +32,7 @@ console.log(
     applique(function (n) { return n + 1; }, [1, 2, 3, 4, 5, 6])
 );
 
-var msgs = [
-    { msg: "Hello World", pseudo: "Ada", date: "2026-03-06T08:00:00Z" },
-    { msg: "Blah Blah", pseudo: "Linus", date: "2026-03-06T08:15:00Z" },
-    { msg: "I love cats", pseudo: "Grace", date: "2026-03-06T08:30:00Z" }
-];
+// Messages are now fetched from the API backend (see loadMessagesFromApi function)
 
 function formatDate(dateValue) {
     if (!dateValue) {
@@ -98,25 +99,62 @@ function ajouterMessageDepuisFormulaire() {
     if (!msg) {
         if (feedback) {
             feedback.textContent = "Veuillez écrire un message avant d'envoyer.";
+            feedback.style.color = "red";
         }
         messageInput.focus();
         return false;
     }
 
-    msgs.push({
-        msg: msg,
-        pseudo: pseudo,
-        date: new Date().toISOString()
-    });
-
-    messageInput.value = "";
+    // Show loading feedback
     if (feedback) {
-        feedback.textContent = "Message envoyé avec succès.";
+        feedback.textContent = "Envoi du message en cours...";
+        feedback.style.color = "blue";
     }
-    update(msgs);
-    messageInput.focus();
 
-    return true;
+    // POST message to the API
+    fetch(API_CONFIG.baseUrl + '/msg/post', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            msg: msg,
+            pseudo: pseudo
+        })
+    })
+    .then(function(response) {
+        if (!response.ok) {
+            throw new Error('HTTP error, status = ' + response.status);
+        }
+        return response.json();
+    })
+    .then(function(data) {
+        // Success: clear form and reload messages
+        messageInput.value = "";
+        if (pseudoInput) {
+            pseudoInput.value = "";
+        }
+        
+        if (feedback) {
+            feedback.textContent = "Message envoyé avec succès !";
+            feedback.style.color = "green";
+        }
+        
+        // Reload messages from API to show the new message
+        loadMessagesFromApi();
+        
+        messageInput.focus();
+        return true;
+    })
+    .catch(function(error) {
+        console.error("Erreur lors de l'envoi du message:", error);
+        if (feedback) {
+            feedback.textContent = "Erreur : Impossible d'envoyer le message. Vérifiez votre connexion et l'adresse du microservice.";
+            feedback.style.color = "red";
+        }
+        messageInput.focus();
+        return false;
+    });
 }
 
 function appliquerTheme(theme) {
@@ -142,6 +180,71 @@ function toggleTheme() {
     appliquerTheme(nextTheme);
 }
 
+function loadMessagesFromApi() {
+    const feedback = document.getElementById("form-feedback");
+    
+    fetch(API_CONFIG.baseUrl + '/msg/getAll')
+        .then(function(response) {
+            return response.json();
+        })
+        .then(function(data) {
+            // Ensure data is an array
+            if (Array.isArray(data)) {
+                update(data);
+                if (feedback) {
+                    feedback.textContent = "";
+                }
+            } else {
+                throw new Error("Invalid response format");
+            }
+        })
+        .catch(function(error) {
+            console.error("Erreur lors du chargement des messages:", error);
+            if (feedback) {
+                feedback.textContent = "Erreur : Impossible de charger les messages. Vérifiez l'adresse du microservice.";
+                feedback.style.color = "red";
+            }
+            // Still show empty list instead of hardcoded fallback
+            update([]);
+        });
+}
+
+function updateApiUrl(newUrl) {
+    if (newUrl && newUrl.trim()) {
+        // Remove trailing slash if present
+        const cleanUrl = newUrl.trim().replace(/\/$/, '');
+        API_CONFIG.baseUrl = cleanUrl;
+        localStorage.setItem('apiUrl', cleanUrl);
+        
+        // Reload messages from new API
+        loadMessagesFromApi();
+    }
+}
+
+function initializeApiUrlInput() {
+    const apiUrlInput = document.getElementById("api-url");
+    const saveApiButton = document.getElementById("btn-save-api");
+    
+    if (apiUrlInput) {
+        // Set current value from localStorage
+        apiUrlInput.value = API_CONFIG.baseUrl;
+        
+        // Save on button click
+        if (saveApiButton) {
+            saveApiButton.addEventListener("click", function() {
+                updateApiUrl(apiUrlInput.value);
+            });
+        }
+        
+        // Also save on Enter key in the input field
+        apiUrlInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                updateApiUrl(apiUrlInput.value);
+            }
+        });
+    }
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     const formMessage = document.getElementById("form-message");
     const updateButton = document.getElementById("btn-update");
@@ -156,7 +259,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (updateButton) {
         updateButton.addEventListener("click", function () {
-            update(msgs);
+            loadMessagesFromApi();
         });
     }
 
@@ -165,5 +268,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     initTheme();
-    update(msgs);
+    initializeApiUrlInput();
+    // Load messages from API on page load
+    loadMessagesFromApi();
 });

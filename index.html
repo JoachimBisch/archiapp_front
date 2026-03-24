@@ -9,7 +9,14 @@
 <body>
     <header>
         <h1>Forum de discussion</h1>
-        <button id="btn-toggle-theme" type="button" aria-label="Basculer entre le mode clair et le mode sombre">Passer en mode sombre</button>
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <button id="btn-toggle-theme" type="button" aria-label="Basculer entre le mode clair et le mode sombre">Passer en mode sombre</button>
+            <div>
+                <label for="api-url" style="margin-right: 5px;">API URL:</label>
+                <input id="api-url" type="text" placeholder="http://localhost:8080" value="http://localhost:8080" style="padding: 5px; width: 250px;">
+                <button id="btn-save-api" type="button" style="margin-left: 5px;">Enregistrer</button>
+            </div>
+        </div>
     </header>
 
     <main>
